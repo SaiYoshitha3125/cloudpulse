@@ -1,6 +1,6 @@
 # CloudPulse – DevOps Incident Management & Service Monitoring Platform
 
-## 1. Project Name & Description
+## 1. Project Description
 **CloudPulse** is a full-stack MERN SaaS web application built for DevOps engineers, SREs, and platform administrators to monitor application services, report technical incidents, assign engineers, track resolution progress through a persistent activity timeline, and analyze incident trends via dynamic database-driven charts.
 
 Designed with a **Bauhaus Warm Paper & Charcoal Ink** aesthetic (`#F4F1EA`, `#FAF8F4`, `#1A1918`, `#D6D0C4`), CloudPulse pairs an interactive concept-sheet landing page with a high-contrast operational dashboard.
