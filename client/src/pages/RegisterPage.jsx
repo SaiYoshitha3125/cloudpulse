@@ -28,14 +28,18 @@ export default function RegisterPage() {
     const nextErrors = {};
     if (!form.name.trim() || form.name.trim().length < 2) {
       nextErrors.name = 'Full name must be at least 2 characters';
+    } else if (form.name.trim().length > 80) {
+      nextErrors.name = 'Full name cannot exceed 80 characters';
     }
     if (!form.email.trim()) {
       nextErrors.email = 'Email address is required';
-    } else if (!/^\S+@\S+\.\S+$/.test(form.email)) {
-      nextErrors.email = 'Please enter a valid email address';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) {
+      nextErrors.email = 'Please enter a valid email address (e.g. name@gmail.com)';
     }
     if (!form.password || form.password.length < 6) {
       nextErrors.password = 'Password must be at least 6 characters';
+    } else if (!/^(?=.*[A-Za-z])(?=.*\d).+$/.test(form.password)) {
+      nextErrors.password = 'Password must include at least one letter and one number';
     }
     if (form.confirmPassword !== form.password) {
       nextErrors.confirmPassword = 'Passwords do not match';
@@ -50,13 +54,17 @@ export default function RegisterPage() {
 
     setSubmitting(true);
     try {
-      await register({
+      const res = await register({
         name: form.name.trim(),
         email: form.email.trim(),
         password: form.password,
         confirmPassword: form.confirmPassword,
       });
-      toast.success('Account created successfully');
+      if (res?.data?.emailSent) {
+        toast.success('Account created! Confirmation email sent to your inbox.');
+      } else {
+        toast.success('Account created successfully');
+      }
       navigate('/dashboard');
     } catch (err) {
       toast.error(getErrorMessage(err, 'Registration failed'));

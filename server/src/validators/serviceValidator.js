@@ -20,7 +20,11 @@ const createServiceValidator = [
     .optional()
     .isIn(['operational', 'degraded', 'down'])
     .withMessage('Status must be operational, degraded, or down'),
-  body('endpoint').optional().trim(),
+  body('endpoint')
+    .optional({ checkFalsy: true })
+    .trim()
+    .isURL({ protocols: ['http', 'https'], require_protocol: true })
+    .withMessage('Endpoint must be a valid URL starting with http:// or https://'),
 ];
 
 const updateServiceValidator = [
@@ -44,7 +48,11 @@ const updateServiceValidator = [
     .optional()
     .isIn(['operational', 'degraded', 'down'])
     .withMessage('Status must be operational, degraded, or down'),
-  body('endpoint').optional().trim(),
+  body('endpoint')
+    .optional({ checkFalsy: true })
+    .trim()
+    .isURL({ protocols: ['http', 'https'], require_protocol: true })
+    .withMessage('Endpoint must be a valid URL starting with http:// or https://'),
 ];
 
 module.exports = { createServiceValidator, updateServiceValidator };

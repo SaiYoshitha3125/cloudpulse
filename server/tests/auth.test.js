@@ -82,6 +82,18 @@ describe('Authentication API', () => {
     expect(res.body.success).toBe(false);
   });
 
+  test('rejects weak password without a number with 400', async () => {
+    const res = await request(app).post('/api/auth/register').send({
+      name: 'Weak Pass',
+      email: 'weak@cloudpulse.io',
+      password: 'onlyletters',
+      confirmPassword: 'onlyletters',
+    });
+
+    expect(res.statusCode).toBe(400);
+    expect(res.body.success).toBe(false);
+  });
+
   test('rejects unauthenticated access to protected /api/auth/me with 401', async () => {
     const res = await request(app).get('/api/auth/me');
     expect(res.statusCode).toBe(401);

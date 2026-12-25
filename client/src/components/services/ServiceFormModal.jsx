@@ -44,7 +44,14 @@ export default function ServiceFormModal({ isOpen, onClose, onSuccess, service =
 
   const validate = () => {
     const next = {};
-    if (!form.name.trim()) next.name = 'Service name is required';
+    if (!form.name.trim()) {
+      next.name = 'Service name is required';
+    } else if (form.name.trim().length > 100) {
+      next.name = 'Service name cannot exceed 100 characters';
+    }
+    if (form.endpoint.trim() && !/^https?:\/\/.+/.test(form.endpoint.trim())) {
+      next.endpoint = 'Endpoint must start with http:// or https://';
+    }
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -128,6 +135,7 @@ export default function ServiceFormModal({ isOpen, onClose, onSuccess, service =
           placeholder="https://api.cloudpulse.io/health"
           value={form.endpoint}
           onChange={(e) => setForm((p) => ({ ...p, endpoint: e.target.value }))}
+          error={errors.endpoint}
         />
 
         <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#E8E2D6]">

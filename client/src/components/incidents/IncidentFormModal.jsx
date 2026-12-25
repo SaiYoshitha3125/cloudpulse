@@ -51,8 +51,16 @@ export default function IncidentFormModal({
 
   const validate = () => {
     const next = {};
-    if (!form.title.trim()) next.title = 'Incident title is required';
-    if (!form.description.trim()) next.description = 'Description is required';
+    if (!form.title.trim()) {
+      next.title = 'Incident title is required';
+    } else if (form.title.trim().length < 3) {
+      next.title = 'Title must be at least 3 characters';
+    }
+    if (!form.description.trim()) {
+      next.description = 'Description is required';
+    } else if (form.description.trim().length < 10) {
+      next.description = 'Description must be at least 10 characters';
+    }
     if (!form.service) next.service = 'Please select an associated service';
     setErrors(next);
     return Object.keys(next).length === 0;

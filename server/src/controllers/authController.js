@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const { sendSuccess } = require('../utils/apiResponse');
+const { sendWelcomeEmail } = require('../utils/emailService');
 
 const signToken = (userId) => {
   return jwt.sign({ id: userId }, process.env.JWT_SECRET, {
@@ -50,9 +51,18 @@ const register = async (req, res, next) => {
     const token = signToken(user._id);
     res.cookie('token', token, getCookieOptions());
 
+    let emailSent = false;
+    try {
+      const emailResult = await sendWelcomeEmail({ to: user.email, name: user.name });
+      emailSent = Boolean(emailResult?.sent);
+    } catch (emailErr) {
+      console.error('Failed to send registration email:', emailErr.message);
+    }
+
     return sendSuccess(res, 201, 'Registration successful', {
       user: formatUser(user),
       token,
+      emailSent,
     });
   } catch (error) {
     next(error);
